@@ -1,0 +1,256 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --blood: #8b0000;
+  --amber: #ff8c00;
+  --panel: rgba(20, 20, 25, 0.9);
+  --border: #3a3a4a;
+  --text: #e0e0e0;
+  --accent: #00ff88;
+}
+
+body {
+  overflow: hidden;
+  background: #0a0a0c;
+  font-family: 'Share Tech Mono', monospace;
+  color: var(--text);
+  cursor: none;
+}
+
+#game-container {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#game-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
+/* HUD */
+#hud {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 1.5rem 2rem;
+}
+
+#health-bar {
+  position: relative;
+  width: 220px;
+  height: 28px;
+  background: var(--panel);
+  border: 2px solid var(--border);
+  margin-bottom: 0.5rem;
+  clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 100%, 12px 100%);
+}
+
+#health-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--blood), #cc2222);
+  transition: width 0.2s;
+  clip-path: polygon(0 0, calc(100% - 10px) 0, calc(100% - 2px) 100%, 2px 100%);
+}
+
+#health-text {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  font-family: 'Orbitron', sans-serif;
+  font-weight: 700;
+  font-size: 0.9rem;
+  color: #fff;
+  text-shadow: 0 0 8px #000;
+}
+
+#ammo-bar {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+}
+
+#ammo-text {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 1.5rem;
+  color: var(--amber);
+  text-shadow: 0 0 10px rgba(255, 140, 0, 0.5);
+}
+
+#ammo-label {
+  font-size: 0.7rem;
+  letter-spacing: 0.2em;
+  color: #888;
+}
+
+#score-display {
+  position: absolute;
+  top: 1.5rem;
+  right: 2rem;
+  font-size: 0.8rem;
+  letter-spacing: 0.15em;
+  color: #888;
+}
+
+#score-text {
+  color: var(--accent);
+  font-family: 'Orbitron', sans-serif;
+}
+
+#crosshair {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 20px;
+  height: 20px;
+  border: 2px solid rgba(255, 255, 255, 0.8);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+#crosshair::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 2px;
+  height: 6px;
+  background: rgba(255, 255, 255, 0.8);
+  transform: translate(-50%, -50%);
+}
+
+#message {
+  position: absolute;
+  left: 50%;
+  top: 20%;
+  transform: translateX(-50%);
+  font-family: 'Orbitron', sans-serif;
+  font-size: 1.2rem;
+  color: var(--accent);
+  text-shadow: 0 0 12px var(--accent);
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+#message.show {
+  opacity: 1;
+  animation: pulse 0.5s ease;
+}
+
+@keyframes pulse {
+  0%, 100% { transform: translateX(-50%) scale(1); }
+  50% { transform: translateX(-50%) scale(1.05); }
+}
+
+/* Start screen */
+#start-screen {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at center, #1a0a0a 0%, #0a0a0c 70%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  z-index: 10;
+}
+
+#start-screen h1 {
+  font-family: 'Orbitron', sans-serif;
+  font-weight: 900;
+  font-size: clamp(2rem, 6vw, 4rem);
+  letter-spacing: 0.15em;
+  color: var(--blood);
+  text-shadow: 0 0 30px rgba(139, 0, 0, 0.8);
+  margin-bottom: 1rem;
+}
+
+#start-screen p {
+  font-size: 0.95rem;
+  color: #888;
+  margin-bottom: 0.5rem;
+  letter-spacing: 0.1em;
+}
+
+#start-screen .hint {
+  font-size: 0.8rem;
+  color: #555;
+  margin-bottom: 2rem;
+}
+
+#start-btn {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 1rem;
+  padding: 1rem 2.5rem;
+  background: transparent;
+  border: 2px solid var(--blood);
+  color: var(--blood);
+  cursor: pointer;
+  letter-spacing: 0.2em;
+  transition: all 0.2s;
+}
+
+#start-btn:hover {
+  background: var(--blood);
+  color: #fff;
+  box-shadow: 0 0 20px rgba(139, 0, 0, 0.6);
+}
+
+/* Game over screen */
+#game-over-screen {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.85);
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  z-index: 10;
+}
+
+#game-over-screen.visible {
+  display: flex;
+}
+
+#game-over-screen h1 {
+  font-family: 'Orbitron', sans-serif;
+  font-weight: 900;
+  font-size: clamp(2rem, 5vw, 3rem);
+  color: var(--blood);
+  margin-bottom: 1rem;
+}
+
+#final-score {
+  margin-bottom: 2rem;
+  color: #aaa;
+}
+
+#restart-btn {
+  font-family: 'Orbitron', sans-serif;
+  padding: 0.8rem 2rem;
+  background: var(--blood);
+  border: none;
+  color: #fff;
+  cursor: pointer;
+  letter-spacing: 0.15em;
+  transition: all 0.2s;
+}
+
+#restart-btn:hover {
+  background: #aa0000;
+  box-shadow: 0 0 20px rgba(139, 0, 0, 0.6);
+}

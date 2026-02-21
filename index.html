@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DOOM-style Arena</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;900&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div id="game-container">
+    <canvas id="game-canvas"></canvas>
+    <div id="hud">
+      <div id="health-bar">
+        <div id="health-fill"></div>
+        <span id="health-text">100</span>
+      </div>
+      <div id="ammo-bar">
+        <span id="ammo-text">50</span>
+        <span id="ammo-label">AMMO</span>
+      </div>
+      <div id="score-display">SCORE: <span id="score-text">0</span></div>
+      <div id="crosshair"></div>
+      <div id="message"></div>
+    </div>
+    <div id="start-screen">
+      <h1>DOOM-STYLE ARENA</h1>
+      <p>WASD — Move · Mouse — Look · Click — Shoot</p>
+      <p class="hint">Click to lock mouse &amp; start</p>
+      <button id="start-btn">ENTER THE ARENA</button>
+    </div>
+    <div id="game-over-screen">
+      <h1>GAME OVER</h1>
+      <p id="final-score"></p>
+      <button id="restart-btn">TRY AGAIN</button>
+    </div>
+  </div>
+  <script src="game.js"></script>
+</body>
+</html>
